@@ -1,0 +1,10 @@
+[palette]
+black = "#000000"
+white = "#FFFFFF"
+
+"ui.background" = { bg = "black", fg = "white" }
+"ui.foreground" = { fg = "white" }
+"ui.text" = { fg = "white" }
+"ui.selection" = { bg = "white" } # Linha crítica
+"ui.cursor" = { fg = "black", bg = "white" }
+"ui.linenr" = { fg = "white" }

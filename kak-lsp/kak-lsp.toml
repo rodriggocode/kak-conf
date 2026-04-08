@@ -1,0 +1,74 @@
+[general]
+log = "debug"
+log_file = "/home/rodrigo/.cache/kak-lsp/kak-lsp.log"
+
+#############################################
+# TYPESCRIPT / JAVASCRIPT / JSX / TSX
+#############################################
+[language.typescript]
+filetypes = ["ts","typescript","js","javascript","jsx","tsx"]
+command = "typescript-language-server"
+args = ["--stdio"]
+roots = ["tsconfig.json","package.json",".git","."]
+
+#############################################
+# GO
+#############################################
+[language.go]
+filetypes = ["go"]
+command = "gopls"
+args = ["-remote=auto"]
+roots = ["go.mod",".git","."]
+
+#############################################
+# HTML
+#############################################
+[language.html]
+filetypes = ["html"]
+command = "vscode-html-language-server"
+args = ["--stdio"]
+roots = ["package.json","index.html",".git","."]
+
+#############################################
+# CSS
+#############################################
+[language.css]
+filetypes = ["css"]
+command = "vscode-css-language-server"
+args = ["--stdio"]
+roots = ["package.json",".git","."]
+
+#############################################
+# TAILWIND
+#############################################
+[language.tailwindcss]
+filetypes = ["html","css","ts","tsx","js","jsx"]
+command = "tailwindcss-language-server"
+args = ["--stdio"]
+roots = ["tailwind.config.js","postcss.config.js","package.json",".git","."]
+
+#############################################
+# YAML
+#############################################
+[language.yaml]
+filetypes = ["yaml","yml"]
+command = "yaml-language-server"
+args = ["--stdio"]
+roots = [".git","."]
+
+#############################################
+# SQL
+#############################################
+[language.sql]
+filetypes = ["sql"]
+command = "sql-language-server"
+args = ["--stdio"]
+roots = [".git","."]
+
+#############################################
+# PYTHON
+#############################################
+[language.python]
+filetypes = ["python"]
+command = "pylsp"
+roots = [".git","pyproject.toml","setup.py","."]

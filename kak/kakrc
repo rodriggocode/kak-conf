@@ -1,0 +1,70 @@
+colorscheme neomodern-hojicha
+add-highlighter global/ number-lines
+hook global InsertChar \t %{ exec -draft -itersel h@}
+# ===========================================
+# KAKRC FINAL — Rodrigo (Powerline seguro)
+# ===========================================
+
+echo -debug KAKRC_DO_RODRIGO_FOI_CARREGADO
+# ===========================================
+# Powerline estilo Vim/Neovim — CARREGAR PRIMEIRO
+# ===========================================
+# Configurações de cores e módulos dentro de try para evitar erros
+try %{
+    # Cores
+    set-option global powerline-bg-color 235   # cinza escuro
+    set-option global powerline-fg-color 250   # cinza claro
+    set-option global powerline-separator ""
+
+    # Módulos da barra
+    set-option global powerline-left-modules "mode file git"
+    set-option global powerline-right-modules "line column clock"
+
+    # Iniciar Powerline
+    powerline-start
+}
+
+# ===========================================
+# kak-lsp (Language Server Protocol)
+# ===========================================
+evaluate-commands %sh{
+    if command -v kak-lsp >/dev/null 2>&1 && [ ! -f "/run/user/1000/kakoune-lsp/$kak_session" ]; then
+        kak-lsp --kakoune -s "$kak_session"
+    fi
+}
+
+hook global WinSetOption filetype=.* %{
+    try %{ lsp-enable-window }
+}
+
+hook global BufWritePre .* %{
+    try %{ lsp-formatting }
+}
+
+# ===========================================
+# Plug.kak — Plugin Manager
+# ===========================================
+source "/home/rodriggo/.config/kak/plugins/plug.kak/rc/plug.kak"
+
+plug "andreyorst/powerline.kak" "source /home/rodriggo/.config/kak/plugins/powerline.kak/rc/powerline.kak"
+
+# Exemplo de plugins adicionais via plug.kak
+# plug "andreyorst/some-plugin"
+
+# ===========================================
+# Outras configurações pessoais
+# ===========================================
+  set global indentwidth 2
+  set global tabstop 2
+  
+ 
+ 
+hook -group lsp-filetype-css global BufSetOption filetype=html %{
+    set-option buffer lsp_servers %{
+        [tailwindcss-language-server]
+        root_globs = ["tailwind.*", "package.json", ".git"]
+        args = ["--stdio"]
+        [tailwindcss-language-server.settings.tailwindCSS]
+        editor = {}
+    }
+}

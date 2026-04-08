@@ -1,0 +1,156 @@
+# Neomodern Roseprime Theme for Helix
+# Based on: https://github.com/casedami/neomodern.nvim
+
+# Palette
+"black" = "#141517"
+"red" = "#c4959c"
+"green" = "#9bbdb8"
+"yellow" = "#c9aa95"
+"blue" = "#96aff2"
+"magenta" = "#a6a4eb"
+"cyan" = "#5f86b0"
+"white" = "#d8d4e0"
+"gray" = "#5a5860"
+"bg" = "#141517"
+"fg" = "#d4d0dc"
+"line" = "#1f2023"
+"visual" = "#2a2b30"
+"alt" = "#8fb0d8"
+
+# UI Elements
+"ui.background" = { bg = "bg" }
+"ui.background.separator" = { fg = "gray" }
+"ui.cursor" = { fg = "bg", bg = "fg" }
+"ui.cursor.insert" = { fg = "bg", bg = "green" }
+"ui.cursor.select" = { fg = "bg", bg = "blue" }
+"ui.cursor.match" = { fg = "yellow", bg = "visual", modifiers = ["bold"] }
+"ui.cursor.primary" = { fg = "bg", bg = "fg" }
+"ui.debug" = { fg = "red" }
+"ui.gutter" = { fg = "gray", bg = "bg" }
+"ui.gutter.selected" = { fg = "fg", bg = "line" }
+"ui.highlight.frameline" = { bg = "#353640" }
+"ui.linenr" = { fg = "gray", bg = "bg" }
+"ui.linenr.selected" = { fg = "fg", bg = "line" }
+"ui.menu" = { fg = "fg", bg = "#1f2023" }
+"ui.menu.selected" = { fg = "bg", bg = "red" }
+"ui.menu.scroll" = { fg = "gray", bg = "line" }
+"ui.popup" = { fg = "fg", bg = "#1f2023" }
+"ui.popup.info" = { fg = "cyan", bg = "#1f2023" }
+"ui.selection" = { bg = "visual" }
+"ui.selection.primary" = { bg = "visual" }
+"ui.statusline" = { fg = "fg", bg = "line" }
+"ui.statusline.inactive" = { fg = "gray", bg = "bg" }
+"ui.statusline.insert" = { fg = "bg", bg = "green" }
+"ui.statusline.normal" = { fg = "bg", bg = "blue" }
+"ui.statusline.select" = { fg = "bg", bg = "magenta" }
+"ui.text" = { fg = "fg" }
+"ui.text.focus" = { fg = "fg", bg = "line" }
+"ui.text.inactive" = { fg = "gray" }
+"ui.text.info" = { fg = "cyan" }
+"ui.virtual.inlay-hint" = { fg = "gray" }
+"ui.virtual.jump-label" = { fg = "yellow", modifiers = ["bold"] }
+"ui.virtual.ruler" = { bg = "line" }
+"ui.virtual.whitespace" = { fg = "line" }
+"ui.virtual.wrap" = { fg = "line" }
+"ui.window" = { fg = "line" }
+
+# Syntax Highlighting
+"attribute" = "yellow"
+"comment" = { fg = "gray", modifiers = ["italic"] }
+"constant" = { fg = "blue" }
+"constant.builtin" = { fg = "blue", modifiers = ["bold"] }
+"constant.builtin.boolean" = { fg = "yellow" }
+"constant.character" = { fg = "yellow" }
+"constant.character.escape" = { fg = "magenta" }
+"constant.numeric" = { fg = "yellow" }
+"constructor" = { fg = "green" }
+"diff.delta" = { fg = "blue" }
+"diff.minus" = { fg = "red" }
+"diff.plus" = { fg = "green" }
+"function" = { fg = "red" }
+"function.builtin" = { fg = "red", modifiers = ["bold"] }
+"function.call" = { fg = "red" }
+"function.macro" = { fg = "green" }
+"function.method" = { fg = "red" }
+"function.special" = { fg = "green" }
+"keyword" = { fg = "cyan" }
+"keyword.conditional" = { fg = "cyan" }
+"keyword.control" = { fg = "cyan" }
+"keyword.control.exception" = { fg = "blue" }
+"keyword.control.import" = { fg = "green" }
+"keyword.control.return" = { fg = "blue", modifiers = ["italic"] }
+"keyword.directive" = { fg = "green" }
+"keyword.function" = { fg = "cyan" }
+"keyword.operator" = { fg = "#9080c0" }
+"keyword.repeat" = { fg = "cyan" }
+"keyword.storage" = { fg = "cyan" }
+"keyword.storage.modifier" = { fg = "cyan" }
+"keyword.storage.type" = { fg = "green" }
+"label" = { fg = "blue" }
+"namespace" = { fg = "green" }
+"operator" = { fg = "#9080c0" }
+"property" = { fg = "#9c7a80" }
+"punctuation" = { fg = "#a0a0b0" }
+"punctuation.bracket" = { fg = "#a0a0b0" }
+"punctuation.delimiter" = { fg = "#a0a0b0" }
+"punctuation.special" = { fg = "green" }
+"special" = { fg = "green" }
+"string" = { fg = "yellow" }
+"string.escape" = { fg = "magenta" }
+"string.regex" = { fg = "cyan" }
+"string.regexp" = { fg = "cyan" }
+"string.special" = { fg = "green" }
+"tag" = { fg = "red" }
+"tag.delimiter" = { fg = "#a0a0b0" }
+"text" = { fg = "fg" }
+"text.diff.add" = { fg = "green" }
+"text.diff.delete" = { fg = "red" }
+"text.environment" = { fg = "green" }
+"text.environment.name" = { fg = "green" }
+"text.literal" = { fg = "yellow" }
+"text.reference" = { fg = "blue" }
+"text.title" = { fg = "blue", modifiers = ["bold"] }
+"text.todo" = { fg = "yellow", modifiers = ["bold"] }
+"text.uri" = { fg = "blue", modifiers = ["underlined"] }
+"type" = { fg = "green" }
+"type.builtin" = { fg = "green", modifiers = ["bold"] }
+"type.enum" = { fg = "green" }
+"type.enum.variant" = { fg = "yellow" }
+"variable" = { fg = "fg" }
+"variable.builtin" = { fg = "#9c7a80" }
+"variable.other" = { fg = "fg" }
+"variable.other.member" = { fg = "#9c7a80" }
+"variable.parameter" = { fg = "fg", modifiers = ["italic"] }
+
+# Diagnostics
+"diagnostic.error" = { fg = "red", modifiers = ["underlined"] }
+"diagnostic.hint" = { fg = "cyan", modifiers = ["underlined"] }
+"diagnostic.info" = { fg = "blue", modifiers = ["underlined"] }
+"diagnostic.warning" = { fg = "yellow", modifiers = ["underlined"] }
+"diagnostic.unnecessary" = { modifiers = ["dim"] }
+"diagnostic.deprecated" = { modifiers = ["crossed_out"] }
+
+# Markup
+"markup.bold" = { modifiers = ["bold"] }
+"markup.heading" = { fg = "blue", modifiers = ["bold"] }
+"markup.heading.1" = { fg = "red", modifiers = ["bold"] }
+"markup.heading.2" = { fg = "yellow", modifiers = ["bold"] }
+"markup.heading.3" = { fg = "green", modifiers = ["bold"] }
+"markup.heading.4" = { fg = "cyan", modifiers = ["bold"] }
+"markup.heading.5" = { fg = "blue", modifiers = ["bold"] }
+"markup.heading.6" = { fg = "magenta", modifiers = ["bold"] }
+"markup.heading.marker" = { fg = "gray" }
+"markup.italic" = { modifiers = ["italic"] }
+"markup.link.label" = { fg = "blue", modifiers = ["underlined"] }
+"markup.link.text" = { fg = "blue" }
+"markup.link.url" = { fg = "cyan", modifiers = ["underlined"] }
+"markup.list" = { fg = "red" }
+"markup.list.checked" = { fg = "green" }
+"markup.list.numbered" = { fg = "red" }
+"markup.list.unchecked" = { fg = "gray" }
+"markup.list.unnumbered" = { fg = "red" }
+"markup.quote" = { fg = "gray", modifiers = ["italic"] }
+"markup.raw" = { fg = "yellow" }
+"markup.raw.block" = { bg = "#1f2023" }
+"markup.raw.inline" = { bg = "#1f2023" }
+"markup.strikethrough" = { modifiers = ["crossed_out"] }
